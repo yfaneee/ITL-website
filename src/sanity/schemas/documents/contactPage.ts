@@ -72,16 +72,37 @@ export const contactPage = defineType({
       group: "map",
     }),
     defineField({
-      name: "mapPlaceholder",
-      title: "Placeholder message",
-      type: "localeString",
+      name: "mapLocation",
+      title: "Map location",
+      description:
+        'What the map points to: an address or "latitude, longitude" coordinates, written the way you would search for it in Google Maps (e.g. "Șoseaua de Centură 29, Jilava" or "44.3335, 26.0786"). If empty, the address line below is used.',
+      type: "string",
       group: "map",
+    }),
+    defineField({
+      name: "mapZoom",
+      title: "Map zoom",
+      description:
+        "1 shows the whole world, 20 shows single buildings. 15 is a good street-level default.",
+      type: "number",
+      group: "map",
+      initialValue: 15,
+      validation: (rule) => rule.min(1).max(20).integer(),
     }),
     defineField({
       name: "mapAddress",
       title: "Address line",
+      description: "Shown under the map; clicking it opens the location in Google Maps.",
       type: "localeString",
       group: "map",
+    }),
+    // Superseded by the live map; kept hidden so existing content stays valid.
+    defineField({
+      name: "mapPlaceholder",
+      title: "Placeholder message",
+      type: "localeString",
+      group: "map",
+      hidden: true,
     }),
   ],
   preview: { prepare: () => ({ title: "Contact Page" }) },

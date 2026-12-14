@@ -20,7 +20,9 @@ export type ContactContent = {
   testimonialsHeading: string;
   testimonialsSubheading: string;
   mapHeading: string;
-  mapPlaceholder: string;
+  /** Not localised: an address or "lat, lng" that Google Maps can search for. */
+  mapLocation?: string | null;
+  mapZoom?: number | null;
   mapAddress: string;
 };
 
@@ -109,10 +111,11 @@ export const contactSeed = {
     "Recomandați de lideri din industrie, în toate domeniile"
   ),
   mapHeading: L("Find Us", "Unde ne găsiți"),
-  mapPlaceholder: L("Interactive map coming soon", "Hartă interactivă în curând"),
+  mapLocation: "Șoseaua de Centură 29, 077120 Jilava, Romania",
+  mapZoom: 15,
   mapAddress: L(
-    "str. Independenței 1, of. 305 — Chișinău, Moldova",
-    "str. Independenței 1, of. 305 — Chișinău, Moldova"
+    "29, Bucharest Ring Road 077120 - Jilava, Romania",
+    "Șoseaua de Centură 29, 077120 Jilava, România"
   ),
 };
 

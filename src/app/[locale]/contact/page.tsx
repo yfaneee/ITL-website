@@ -45,6 +45,13 @@ export default async function ContactPage({
 
   const background = imageUrl(content.hero.backgroundImage, { width: 1920 });
 
+  // Keyless Google Maps embed: editors set the location in the Studio.
+  const mapQuery = (content.mapLocation || content.mapAddress || "").trim();
+  const mapZoom = Math.min(20, Math.max(1, Math.round(content.mapZoom ?? 15)));
+  const mapParams = `q=${encodeURIComponent(mapQuery)}&hl=${locale}`;
+  const mapEmbedUrl = `https://maps.google.com/maps?${mapParams}&z=${mapZoom}&output=embed`;
+  const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+
   const channels = [
     settings.phone && {
       icon: <Phone size={22} />,
@@ -236,26 +243,37 @@ export default async function ContactPage({
         </div>
       </section>
 
-      {/* ── Interactive Map Placeholder ── */}
-      <section className="py-14 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-semibold text-gray-900 text-center mb-10">
-            {content.mapHeading}
-          </h2>
-          <div className="rounded-2xl bg-gray-100 border border-gray-200 h-72 md:h-96 flex flex-col items-center justify-center gap-3">
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: "#E5EBF4" }}
-            >
-              <MapPin size={24} style={{ color: "var(--itl-blue)" }} />
+      {/* ── Map ── */}
+      {mapQuery && (
+        <section className="py-14 px-6 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl font-semibold text-gray-900 text-center mb-10">
+              {content.mapHeading}
+            </h2>
+            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm h-72 md:h-96 bg-gray-100">
+              <iframe
+                src={mapEmbedUrl}
+                title={content.mapHeading || content.mapAddress}
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
-            <p className="text-sm font-medium text-gray-500">
-              {content.mapPlaceholder}
-            </p>
-            <p className="text-xs text-gray-400">{content.mapAddress}</p>
+            {content.mapAddress && (
+              <a
+                href={mapLinkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-blue-700 transition-colors"
+              >
+                <MapPin size={16} style={{ color: "var(--itl-blue)" }} />
+                {content.mapAddress}
+              </a>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
